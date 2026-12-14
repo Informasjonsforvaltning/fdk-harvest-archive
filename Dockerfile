@@ -1,4 +1,4 @@
-FROM amazoncorretto:21-alpine
+FROM eclipse-temurin:25-jre-alpine
 
 ARG USER=default
 ENV HOME=/home/$USER
@@ -16,4 +16,4 @@ USER $USER
 WORKDIR $HOME
 
 COPY --chown=$USER:$USER /target/fdk-harvest-archive.jar app.jar
-CMD ["sh", "-c", "java -jar $JAVA_OPTS app.jar"]
+CMD ["sh", "-c", "java -jar --enable-native-access=ALL-UNNAMED $JAVA_OPTS app.jar"]
